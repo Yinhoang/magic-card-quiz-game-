@@ -114,6 +114,7 @@ function PlayerHUD({ player, isMe }) {
 }
 
 export default function App() {
+  const [shortText, setShortText] = useState('');
   const [name, setName] = useState('');
   const [inputCode, setInputCode] = useState('');
   const [state, setState] = useState(null);
@@ -216,12 +217,11 @@ export default function App() {
       </div>
     );
   }
-
-  const { roomCode, phase, round, endTime, me, opponent, lastLog, winner } = state;
-  const currentQuestion = state.myAssignedQuestion || state.myAssignedQuestion;
+  const { roomCode, phase, round, me, opponent, lastLog, winner } = state;
+  const activeQuestion = state.activeQuestion || state.myAssignedQuestion;
 
   // Quy đổi thời lượng tối đa của từng pha để thanh đếm ngược chạy đúng tỷ lệ
-  const answerDuration = myAssignedQuestion?.mana === 5 ? 60 : 45;
+  const answerDuration = activeQuestion?.mana === 5 ? 60 : 45;
   const phaseDuration =
     phase === 'MULLIGAN'
       ? 15
