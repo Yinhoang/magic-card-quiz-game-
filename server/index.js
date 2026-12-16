@@ -181,21 +181,17 @@ function resolvePlayCardPhase(roomCode) {
   } else {
     p2.answerRecord = { skippedPhase: true };
   }
+  const answerTimeLimit = 60;
 
-// Kiểm tra xem có người chơi nào phải giải câu 5 Mana không:
-  // Nếu có câu 5 Mana -> 60 giây, ngược lại -> 45 giây (khớp với Client)
-  const hasMana5 = p1.fullAssignedQuestion?.mana === 5 || p2.fullAssignedQuestion?.mana === 5;
-  const answerTimeLimit = hasMana5 ? 60 : 45;
+room.phase = 'ANSWER';
+room.timeLeft = answerTimeLimit;
+room.endTime = Date.now() + answerTimeLimit * 1000;
+room.questionStartTime = Date.now();
 
-  room.phase = 'ANSWER';
-  room.timeLeft = answerTimeLimit;
-  room.questionStartTime = Date.now();
-
-  clearTimeout(room.timer);
-  room.timer = setTimeout(() => {
-    resolveAnswerPhase(roomCode);
-  }, answerTimeLimit * 1000);
-}
+clearTimeout(room.timer);
+room.timer = setTimeout(() => {
+  resolveAnswerPhase(roomCode);
+}, answerTimeLimit * 1000);
 
 // Chấm điểm độc lập câu hỏi của từng người
 function resolveAnswerPhase(roomCode) {

@@ -217,20 +217,19 @@ export default function App() {
       </div>
     );
   }
-  const { roomCode, phase, round, me, opponent, lastLog, winner } = state;
-  const activeQuestion = state.activeQuestion || state.myAssignedQuestion;
+const { roomCode, phase, round, me, opponent, lastLog, winner, timeLeft } = state;
+const activeQuestion = state.activeQuestion || state.myAssignedQuestion;
+const endTime = state.endTime || Date.now() + (timeLeft || 60) * 1000;
 
   // Quy đổi thời lượng tối đa của từng pha để thanh đếm ngược chạy đúng tỷ lệ
-  const answerDuration = activeQuestion?.mana === 5 ? 60 : 45;
   const phaseDuration =
-    phase === 'MULLIGAN'
-      ? 15
-      : phase === 'PLAY_CARD'
-      ? 30
-      : phase === 'ANSWER'
-      ? answerDuration
-      : 4;
-
+  phase === 'MULLIGAN'
+    ? 15
+    : phase === 'PLAY_CARD'
+    ? 30
+    : phase === 'ANSWER'
+    ? 60
+    : 4;
   const phaseLabel = {
     WAITING: 'Phòng chờ',
     MULLIGAN: 'Đổi bài khởi đầu',
