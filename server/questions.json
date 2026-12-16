@@ -1,0 +1,46 @@
+[
+  {
+    "id": "math-1",
+    "subject": "Toán học",
+    "mana": 1,
+    "questions": [
+      {
+        "q": "Số nguyên tố nhỏ nhất là số nào?",
+        "options": ["0", "1", "2", "3"],
+        "answer": 2
+      },
+      {
+        "q": "Tổng các góc trong của một tam giác bằng bao nhiêu độ?",
+        "options": ["90", "180", "270", "360"],
+        "answer": 1
+      },
+      {
+        "q": "Kết quả của phép tính 2^3 + 4 là bao nhiêu?",
+        "options": ["10", "12", "14", "16"],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "bio-2",
+    "subject": "Sinh học",
+    "mana": 2,
+    "questions": [
+      {
+        "q": "Bào quan nào được ví là 'nhà máy năng lượng' của tế bào?",
+        "options": ["Ti thể", "Lục lạp", "Ribosome", "Bộ máy Golgi"],
+        "answer": 0
+      },
+      {
+        "q": "Quá trình quang hợp ở thực vật diễn ra chủ yếu ở đâu?",
+        "options": ["Rễ", "Thân", "Lá", "Hoa"],
+        "answer": 2
+      },
+      {
+        "q": "Nhóm máu nào được gọi là nhóm máu chuyên cho?",
+        "options": ["Nhóm A", "Nhóm B", "Nhóm AB", "Nhóm O"],
+        "answer": 3
+      }
+    ]
+  }
+]
