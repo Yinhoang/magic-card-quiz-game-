@@ -220,11 +220,6 @@ const { roomCode, phase, round, me, opponent, lastLog, winner, timeLeft } = stat
 const activeQuestion = state.activeQuestion || state.myAssignedQuestion;
 const currentQuestion = me?.myAssignedQuestion || state.myAssignedQuestion || state.activeQuestion || state.currentQuestion;
 const endTime = state.endTime || Date.now() + (timeLeft || 60) * 1000;
-// Reset ô nhập mỗi khi câu hỏi thay đổi
-useEffect(() => {
-  setShortText('');
-}, [currentQuestion?.q]);
-
   // Quy đổi thời lượng tối đa của từng pha để thanh đếm ngược chạy đúng tỷ lệ
   const phaseDuration =
   phase === 'MULLIGAN'
@@ -470,13 +465,14 @@ useEffect(() => {
 
                 {currentQuestion.type === 'short_answer' || !currentQuestion.options?.length ? (
                     <form
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        if (!shortText.trim() || me.answerRecord) return;
-                        socket.emit('submit_answer', { roomCode, textAnswer: shortText.trim() });
-                      }}
-                      className="flex flex-col gap-3"
-                    >
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          if (!shortText.trim() || me.answerRecord) return;
+                          socket.emit('submit_answer', { roomCode, textAnswer: shortText.trim() });
+                          setShortText(''); // Tự động xóa trắng ô nhập ngay khi gửi
+                        }}
+                        className="flex flex-col gap-3"
+                      >
                       <input
                         type="text"
                         disabled={!!me.answerRecord}
