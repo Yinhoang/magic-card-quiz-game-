@@ -5,22 +5,111 @@
     "mana": 1,
     "questions": [
       {
-        "q": "Số nguyên tố nhỏ nhất là số nào?",
-        "options": ["0", "1", "2", "3"],
+        "q": "Tam giác ABC vuông tại A có AB = 6, AC = 8. Tính BC.?",
+        "options": ["10", "11", "21", "13"],
+        "answer": 0
+      },
+      {
+        "q": "Chọn 2 người từ 5 người. Có bao nhiêu cách chọn?",
+        "options": ["90", "10", "20", "30"],
+        "answer": 1
+      },
+      {
+        "q": "Hình nón có r = 3, h = 4, diện tích xung quanh bằng k·π. Tìm k.",
+        "options": ["11", "7", "15", "12"],
         "answer": 2
-      },
-      {
-        "q": "Tổng các góc trong của một tam giác bằng bao nhiêu độ?",
-        "options": ["90", "180", "270", "360"],
-        "answer": 1
-      },
-      {
-        "q": "Kết quả của phép tính 2^3 + 4 là bao nhiêu?",
-        "options": ["10", "12", "14", "16"],
-        "answer": 1
       }
     ]
   },
+  {
+    "id": "math-2",
+    "subject": "Toán học",
+    "mana": 2,
+    "questions": [
+      {
+        "q": "Cho a, b ≥ 0 và a + b = 10. Tìm giá trị lớn nhất của ab.",
+        "options": ["31", "20", "21", "25"],
+        "answer": 3
+      },
+      {
+        "q": "Có bao nhiêu số nguyên thuộc đoạn [−3; 2]?",
+        "options": ["9", "6", "2", "5"],
+        "answer": 1
+      },
+      {
+        "q": "Đường thẳng x + 2y − 4 = 0 cắt trục Ox tại điểm có hoành độ bằng bao nhiêu?",
+        "options": ["8", "7", "4", "5"],
+        "answer": 2
+      }
+    ]
+  },
+   {
+    "id": "math-3",
+    "subject": "Toán học",
+    "mana": 3,
+    "questions": [
+      {
+        "q": "Tìm giá trị nhỏ nhất của y = 2x² − 8x + 5",
+        "options": ["-3", "2", "3", "-2"],
+        "answer": 0
+      },
+      {
+        "q": "Tìm giá trị lớn nhất của y = −x² + 4x − 1.",
+        "options": ["-3", "2", "3", "-2"],
+        "answer": 2
+      },
+      {
+        "q": "Tam giác có ba cạnh 13, 14, 15. Tính diện tích",
+        "options": ["42", "168", "91", "84"],
+        "answer": 3
+      }
+    ]
+  },
+   {
+    "id": "math-4",
+    "subject": "Toán học",
+    "mana": 4,
+    "questions": [
+      {
+        "q": "Tam giác đều ABC cạnh 4. Tính AB·AC.",
+        "options": ["8", "24", "16", "25"],
+        "answer": 0
+      },
+      {
+        "q": "Có bao nhiêu cách chọn 3 học sinh từ 8 học sinh?",
+        "options": ["19", "56", "32", "65"],
+        "answer": 1
+      },
+      {
+        "q": "Gieo một con xúc xắc 2 lần. Có bao nhiêu kết quả để tổng hai mặt bằng 7?",
+        "options": ["3", "7", "1/6", "6"],
+        "answer": 3
+      }
+    ]
+  },
+  {
+  "id": "math-5",
+  "subject": "Toán học",
+  "mana": 5,
+  "questions": [
+    {
+      "type": "short_answer",
+      "q": "Đường tròn x² + y² − 2x − 4y − 4 = 0 có bán kính bằng bao nhiêu?",
+      "acceptedAnswers": ["3"]
+    },
+    {
+      "type": "short_answer",
+      "q": "Cho |a| = 2, |b| = 5, hai vectơ ngược hướng. Tính a·b.",
+      "acceptedAnswers": ["-10"]
+    },
+    {
+      "type": "short_answer",
+      "q": "Tính giá trị vế trái của 3x − 2y + 6 > 0 tại O(0; 0).",
+      "acceptedAnswers": ["6"]
+    }
+  ]
+},
+  
   {
     "id": "bio-2",
     "subject": "Sinh học",

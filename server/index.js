@@ -24,6 +24,18 @@ function createDeck() {
 }
 
 const rooms = {};
+function checkAnswer(question, submission) {
+  if (!submission) return false;
+  if (question.type === 'short_answer') {
+    if (!submission.textAnswer) return false;
+    const userText = submission.textAnswer.trim().toLowerCase().replace(/\s+/g, ' ');
+    return question.acceptedAnswers.some(
+      (ans) => ans.trim().toLowerCase().replace(/\s+/g, ' ') === userText
+    );
+  }
+  // Mặc định là trắc nghiệm
+  return submission.optionIndex === question.answer;
+}
 
 // Gửi trạng thái riêng cho từng người chơi (ẩn bài đối thủ & chỉ gửi câu hỏi người đó cần giải)
 function broadcastRoom(roomCode) {
@@ -141,6 +153,7 @@ function resolvePlayCardPhase(roomCode) {
       attackerName: p2.name,
       mana: p2.playedAction.card.mana,
       subject: p2.playedAction.card.subject,
+      type: p2.playedAction.question.type || 'multiple_choice',
       q: p2.playedAction.question.q,
       options: p2.playedAction.question.options,
     };
@@ -161,6 +174,7 @@ function resolvePlayCardPhase(roomCode) {
       attackerName: p1.name,
       mana: p1.playedAction.card.mana,
       subject: p1.playedAction.card.subject,
+      type: p1.playedAction.question.type || 'multiple_choice',
       q: p1.playedAction.question.q,
       options: p1.playedAction.question.options,
     };
@@ -168,13 +182,19 @@ function resolvePlayCardPhase(roomCode) {
     p2.answerRecord = { skippedPhase: true };
   }
 
+// Kiểm tra xem có người chơi nào phải giải câu 5 Mana không:
+  // Nếu có câu 5 Mana -> 60 giây, ngược lại -> 45 giây (khớp với Client)
+  const hasMana5 = p1.fullAssignedQuestion?.mana === 5 || p2.fullAssignedQuestion?.mana === 5;
+  const answerTimeLimit = hasMana5 ? 60 : 45;
+
   room.phase = 'ANSWER';
+  room.timeLeft = answerTimeLimit;
   room.questionStartTime = Date.now();
-  room.endTime = room.questionStartTime + 30000;
-  broadcastRoom(roomCode);
 
   clearTimeout(room.timer);
-  room.timer = setTimeout(() => resolveAnswerPhase(roomCode), 30000);
+  room.timer = setTimeout(() => {
+    resolveAnswerPhase(roomCode);
+  }, answerTimeLimit * 1000);
 }
 
 // Chấm điểm độc lập câu hỏi của từng người
@@ -342,14 +362,16 @@ io.on('connection', (socket) => {
     }
   });
 
-  socket.on('submit_answer', ({ roomCode, optionIndex }) => {
+  // Trả lời câu hỏi ở pha giải đố (hỗ trợ cả trắc nghiệm và tự luận ngắn)
+  socket.on('submit_answer', ({ roomCode, optionIndex, textAnswer }) => {
     const room = rooms[roomCode];
     if (!room || room.phase !== 'ANSWER') return;
     const player = room.players.find((p) => p.id === socket.id);
     if (!player || player.answerRecord) return;
 
     player.answerRecord = {
-      optionIndex,
+      optionIndex: optionIndex ?? -1,
+      textAnswer: textAnswer || '',
       time: Date.now() - room.questionStartTime,
     };
 

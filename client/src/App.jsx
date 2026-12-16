@@ -221,8 +221,15 @@ export default function App() {
   const currentQuestion = state.myAssignedQuestion || state.activeQuestion;
 
   // Quy đổi thời lượng tối đa của từng pha để thanh đếm ngược chạy đúng tỷ lệ
+  const answerDuration = activeQuestion?.mana === 5 ? 60 : 45;
   const phaseDuration =
-    phase === 'MULLIGAN' ? 15 : phase === 'PLAY_CARD' ? 30 : phase === 'ANSWER' ? 30 : 4;
+    phase === 'MULLIGAN'
+      ? 15
+      : phase === 'PLAY_CARD'
+      ? 30
+      : phase === 'ANSWER'
+      ? answerDuration
+      : 4;
 
   const phaseLabel = {
     WAITING: 'Phòng chờ',
