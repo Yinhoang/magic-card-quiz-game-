@@ -114,7 +114,6 @@ function PlayerHUD({ player, isMe }) {
 }
 
 export default function App() {
-  const currentQuestion = me?.myAssignedQuestion || state.myAssignedQuestion || state.activeQuestion || state.currentQuestion;
   const [shortText, setShortText] = useState('');
   const [name, setName] = useState('');
   const [inputCode, setInputCode] = useState('');
@@ -220,6 +219,7 @@ export default function App() {
   }
 const { roomCode, phase, round, me, opponent, lastLog, winner, timeLeft } = state;
 const activeQuestion = state.activeQuestion || state.myAssignedQuestion;
+const currentQuestion = me?.myAssignedQuestion || state.myAssignedQuestion || state.activeQuestion || state.currentQuestion;
 const endTime = state.endTime || Date.now() + (timeLeft || 60) * 1000;
 
   // Quy đổi thời lượng tối đa của từng pha để thanh đếm ngược chạy đúng tỷ lệ
