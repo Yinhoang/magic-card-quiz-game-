@@ -114,13 +114,17 @@ function PlayerHUD({ player, isMe }) {
 }
 
 export default function App() {
-  const [shortText, setShortText] = useState('');
   const [name, setName] = useState('');
   const [inputCode, setInputCode] = useState('');
   const [state, setState] = useState(null);
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
+  const [shortText, setShortText] = useState('');
 
+// Reset ô nhập mỗi khi câu hỏi thay đổi
+useEffect(() => {
+  setShortText('');
+}, [currentQuestion?.q]);
   const [selectedMulligan, setSelectedMulligan] = useState([]);
   const [activeCard, setActiveCard] = useState(null);
 
@@ -465,21 +469,49 @@ const endTime = state.endTime || Date.now() + (timeLeft || 60) * 1000;
                   {currentQuestion.q}
                 </h2>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {currentQuestion.options.map((opt, idx) => (
-                    <button
-                      key={idx}
-                      disabled={!!me.answerRecord}
-                      onClick={() => socket.emit('submit_answer', { roomCode, optionIndex: idx })}
-                      className="p-4 rounded-xl text-left bg-slate-800 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 disabled:opacity-50 transition cursor-pointer"
+                {currentQuestion.type === 'short_answer' || !currentQuestion.options?.length ? (
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        if (!shortText.trim() || me.answerRecord) return;
+                        socket.emit('submit_answer', { roomCode, textAnswer: shortText.trim() });
+                      }}
+                      className="flex flex-col gap-3"
                     >
-                      <span className="font-extrabold text-amber-400 mr-2">
-                        {String.fromCharCode(65 + idx)}.
-                      </span>
-                      <span>{opt}</span>
-                    </button>
-                  ))}
-                </div>
+                      <input
+                        type="text"
+                        disabled={!!me.answerRecord}
+                        value={shortText}
+                        onChange={(e) => setShortText(e.target.value)}
+                        placeholder="Nhập câu trả lời ngắn gọn..."
+                        autoFocus
+                        className="w-full p-3.5 rounded-xl bg-slate-800 border border-amber-500/70 text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 disabled:opacity-50"
+                      />
+                      <button
+                        type="submit"
+                        disabled={!!me.answerRecord || !shortText.trim()}
+                        className="py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold disabled:opacity-50 transition cursor-pointer"
+                      >
+                        Gửi đáp án tự luận
+                      </button>
+                    </form>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {currentQuestion.options.map((opt, idx) => (
+                        <button
+                          key={idx}
+                          disabled={!!me.answerRecord}
+                          onClick={() => socket.emit('submit_answer', { roomCode, optionIndex: idx })}
+                          className="p-4 rounded-xl text-left bg-slate-800 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 disabled:opacity-50 transition cursor-pointer"
+                        >
+                          <span className="font-extrabold text-amber-400 mr-2">
+                            {String.fromCharCode(65 + idx)}.
+                          </span>
+                          <span>{opt}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
 
                 <div className="flex items-center justify-between pt-2">
                   <button
