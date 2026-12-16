@@ -114,6 +114,7 @@ function PlayerHUD({ player, isMe }) {
 }
 
 export default function App() {
+  const currentQuestion = me?.myAssignedQuestion || state.myAssignedQuestion || state.activeQuestion || state.currentQuestion;
   const [shortText, setShortText] = useState('');
   const [name, setName] = useState('');
   const [inputCode, setInputCode] = useState('');
