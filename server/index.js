@@ -122,6 +122,7 @@ function startNewRound(roomCode) {
 }
 
 // Giao câu hỏi chéo: P1 nhận câu của P2, P2 nhận câu của P1
+// Giao câu hỏi chéo: P1 nhận câu của P2, P2 nhận câu của P1
 function resolvePlayCardPhase(roomCode) {
   const room = rooms[roomCode];
   if (!room || room.phase !== 'PLAY_CARD') return;
@@ -181,17 +182,20 @@ function resolvePlayCardPhase(roomCode) {
   } else {
     p2.answerRecord = { skippedPhase: true };
   }
+
   const answerTimeLimit = 60;
 
-room.phase = 'ANSWER';
-room.timeLeft = answerTimeLimit;
-room.endTime = Date.now() + answerTimeLimit * 1000;
-room.questionStartTime = Date.now();
+  room.phase = 'ANSWER';
+  room.timeLeft = answerTimeLimit;
+  room.endTime = Date.now() + answerTimeLimit * 1000;
+  room.questionStartTime = Date.now();
+  broadcastRoom(roomCode);
 
-clearTimeout(room.timer);
-room.timer = setTimeout(() => {
-  resolveAnswerPhase(roomCode);
-}, answerTimeLimit * 1000);
+  clearTimeout(room.timer);
+  room.timer = setTimeout(() => {
+    resolveAnswerPhase(roomCode);
+  }, answerTimeLimit * 1000);
+}
 
 // Chấm điểm độc lập câu hỏi của từng người
 function resolveAnswerPhase(roomCode) {
@@ -208,7 +212,7 @@ function resolveAnswerPhase(roomCode) {
     const defender = q1 ? p1 : p2;
     const q = q1 || q2;
     const rec = defender.answerRecord || { optionIndex: -1 };
-    if (rec.optionIndex === q.answer) {
+    if (checkAnswer(q, rec)) {
       room.lastLog = `${defender.name} giải ĐÚNG câu ${q.subject} (${q.mana} Mana) -> Không mất HP!`;
     } else {
       defender.hp -= q.mana;
@@ -223,8 +227,8 @@ function resolveAnswerPhase(roomCode) {
 
   console.log(`[DEBUG] ${p1.name}: ${r1.time}ms | ${p2.name}: ${r2.time}ms`);
 
-  const p1Correct = r1.optionIndex === q1.answer;
-  const p2Correct = r2.optionIndex === q2.answer;
+  const p1Correct = checkAnswer(q1, r1);
+  const p2Correct = checkAnswer(q2, r2);
   let log = '';
 
   if (p1Correct && !p2Correct) {
