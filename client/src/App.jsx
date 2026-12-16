@@ -120,11 +120,6 @@ export default function App() {
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
   const [shortText, setShortText] = useState('');
-
-// Reset ô nhập mỗi khi câu hỏi thay đổi
-useEffect(() => {
-  setShortText('');
-}, [currentQuestion?.q]);
   const [selectedMulligan, setSelectedMulligan] = useState([]);
   const [activeCard, setActiveCard] = useState(null);
 
@@ -225,6 +220,10 @@ const { roomCode, phase, round, me, opponent, lastLog, winner, timeLeft } = stat
 const activeQuestion = state.activeQuestion || state.myAssignedQuestion;
 const currentQuestion = me?.myAssignedQuestion || state.myAssignedQuestion || state.activeQuestion || state.currentQuestion;
 const endTime = state.endTime || Date.now() + (timeLeft || 60) * 1000;
+// Reset ô nhập mỗi khi câu hỏi thay đổi
+useEffect(() => {
+  setShortText('');
+}, [currentQuestion?.q]);
 
   // Quy đổi thời lượng tối đa của từng pha để thanh đếm ngược chạy đúng tỷ lệ
   const phaseDuration =
