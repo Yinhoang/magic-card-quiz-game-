@@ -218,10 +218,10 @@ export default function App() {
   }
 
   const { roomCode, phase, round, endTime, me, opponent, lastLog, winner } = state;
-  const currentQuestion = state.myAssignedQuestion || state.activeQuestion;
+  const currentQuestion = state.myAssignedQuestion || state.myAssignedQuestion;
 
   // Quy đổi thời lượng tối đa của từng pha để thanh đếm ngược chạy đúng tỷ lệ
-  const answerDuration = activeQuestion?.mana === 5 ? 60 : 45;
+  const answerDuration = myAssignedQuestion?.mana === 5 ? 60 : 45;
   const phaseDuration =
     phase === 'MULLIGAN'
       ? 15
