@@ -87,6 +87,28 @@
       }
     ]
   },
+  {
+    "id": "math-3",
+    "subject": "Toán học",
+    "mana": 3,
+    "questions": [
+      {
+        "q": "Tính khoảng cách từ M(1; 2) đến đường thẳng 3x + 4y − 3 = 0.",
+        "options": ["8/5", "5", "4", "14/5"],
+        "answer": 0
+      },
+      {
+        "q": "Elip x²/25 + y²/9 = 1 có tiêu cự bằng bao nhiêu?",
+        "options": ["4", "16", "8", "34"],
+        "answer": 2
+      },
+      {
+        "q": "Tìm Q₁ của mẫu 1, 2, 3, 4, 5, 6, 7, 8.",
+        "options": ["3", "8", "7", "4"],
+        "answer": 3
+      }
+    ]
+  },
    {
     "id": "math-4",
     "subject": "Toán học",
@@ -228,6 +250,80 @@
       }
     ]
   },
+  {
+    "id": "phy-2b",
+    "subject": "Vật Lý",
+    "mana": 2,
+    "questions": [
+      {
+        "q": "Đơn vị năng lượng trong hệ SI là:",
+        "options": [
+          "Oát (W)",
+          "Jun (J)",
+          "Newton (N)",
+          "Pascal (Pa)"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Khi lực vuông góc với hướng dịch chuyển (α = 90°) thì công của lực:",
+        "options": [
+          "Dương",
+          "Âm",
+          "Bằng 0",
+          "Cực đại"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Vật 2 kg chuyển động với vận tốc 5 m/s có động lượng:",
+        "options": [
+          "2,5 kg.m/s",
+          "7 kg.m/s",
+          "10 kg.m/s",
+          "25 kg.m/s"
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "id": "phy-4",
+    "subject": "Vật Lý",
+    "mana": 4,
+    "questions": [
+      {
+        "q": "Bập bênh cân bằng: lực 40 N cách trục quay 1,5 m, lực thứ hai cách trục 1 m. Lực thứ hai có độ lớn:",
+        "options": [
+          "27 N",
+          "40 N",
+          "60 N",
+          "80 N"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Vật 1 kg tăng tốc từ 2 m/s lên 4 m/s. Công của ngoại lực là:",
+        "options": [
+          "6 J",
+          "8 J",
+          "12 J",
+          "16 J"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Quả bóng 0,5 kg tới đập vuông góc vào tường với tốc độ 10 m/s rồi bật ngược lại với tốc độ 10 m/s. Độ biến thiên động lượng có độ lớn:",
+        "options": [
+          "0",
+          "5 kg.m/s",
+          "10 kg.m/s",
+          "20 kg.m/s"
+        ],
+        "answer": 2
+      }
+    ]
+  },
    {
     "id": "phy-4",
     "subject": "Vật Lý",
@@ -273,7 +369,7 @@
     {
       "type": "short_answer",
       "q": "Hai lực vuông góc 3 N và 4 N. Tính độ lớn hợp lực.",
-      "acceptedAnswers": ["5", "5 N"]
+      "acceptedAnswers": ["5", "5 N","5N"]
     },
     {
       "type": "short_answer",
@@ -298,6 +394,7 @@
         "acceptedAnswers": [
           "một nửa độ chia nhỏ nhất",
           "nửa độ chia nhỏ nhất",
+          "nua do chia nho nhat",
           "1/2 độ chia nhỏ nhất",
           "0,5 độ chia nhỏ nhất",
           "0.5 độ chia nhỏ nhất"
@@ -317,7 +414,9 @@
         "q": "Súng giật lùi khi bắn là ví dụ của dạng chuyển động nào?",
         "acceptedAnswers": [
           "chuyển động bằng phản lực",
-          "chuyển động phản lực"
+          "chuyen dong bang phan luc",
+          "chuyển động phản lực",
+          "chuyen dong phan luc"
         ]
       }
     ]
@@ -341,6 +440,43 @@
         "q": "Số oxi hóa của Mn trong KMnO₄ là bao nhiêu?",
         "options": ["+2", "+4", "+6", "+7"],
         "answer": 3
+      }
+    ]
+  },
+ {
+    "id": "chem-1b",
+    "subject": "Hóa học",
+    "mana": 1,
+    "questions": [
+      {
+        "q": "Nguyên tử khối trung bình của một nguyên tố thường không phải là số nguyên vì:",
+        "options": [
+          "Nguyên tử có nhiều lớp electron",
+          "Nguyên tố đó thường có nhiều đồng vị với tỉ lệ phần trăm khác nhau",
+          "Khối lượng electron lớn hơn khối lượng proton",
+          "Các nguyên tử luôn có số neutron bằng số proton"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Trong một chu kì của bảng tuần hoàn, khi đi từ trái sang phải (trừ khí hiếm), tính kim loại của các nguyên tố biến đổi như thế nào?",
+        "options": [
+          "Tăng dần",
+          "Giảm dần",
+          "Không thay đổi",
+          "Tăng rồi giảm"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Liên kết trong phân tử NaCl được hình thành do:",
+        "options": [
+          "Sự dùng chung các cặp electron giữa Na và Cl",
+          "Lực hút tĩnh điện giữa ion dương Na⁺ và ion âm Cl⁻",
+          "Sự xen phủ trực tiếp các obitan nguyên tử",
+          "Lực hút giữa các phân tử NaCl với nhau"
+        ],
+        "answer": 1
       }
     ]
   },
