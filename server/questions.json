@@ -111,24 +111,192 @@
 },
   
   {
-    "id": "bio-2",
-    "subject": "Sinh học",
-    "mana": 2,
+    "id": "phy-1",
+    "subject": "Vật Lý",
+    "mana": 1,
     "questions": [
       {
-        "q": "Bào quan nào được ví là 'nhà máy năng lượng' của tế bào?",
-        "options": ["Ti thể", "Lục lạp", "Ribosome", "Bộ máy Golgi"],
+        "q": "Hai phương pháp nghiên cứu chính của vật lí là:",
+        "options": ["Thực nghiệm và lí thuyết", "Quan sát và phỏng đoán", "Thống kê và dự báo", " Mô tả và so sánh"],
         "answer": 0
       },
       {
-        "q": "Quá trình quang hợp ở thực vật diễn ra chủ yếu ở đâu?",
-        "options": ["Rễ", "Thân", "Lá", "Hoa"],
-        "answer": 2
+        "q": "Một xe đi nửa quãng đường đầu với 40 km/h, nửa quãng đường sau với 60 km/h. Tốc độ trung bình cả quãng đường là:",
+        "options": ["50 km/h", " 48 km/h", "52 km/h", "45 km/h"],
+        "answer": 1
       },
       {
-        "q": "Nhóm máu nào được gọi là nhóm máu chuyên cho?",
-        "options": ["Nhóm A", "Nhóm B", "Nhóm AB", "Nhóm O"],
+        "q": "Theo định luật I Newton, vật đang chuyển động mà hợp lực tác dụng lên nó bằng 0 thì:",
+        "options": ["Dừng lại ngay", "Chuyển động nhanh dần", "Tiếp tục chuyển động thẳng đều", "Chuyển động tròn"],
+        "answer": 2
+      }
+    ]
+  },
+{
+    "id": "phy-2",
+    "subject": "Vật Lý",
+    "mana": 2,
+    "questions": [
+      {
+        "q": "Lực và phản lực trong định luật III Newton:",
+        "options": [
+          "Cân bằng nhau",
+          "Cùng độ lớn, ngược chiều, đặt lên hai vật khác nhau",
+          "Đặt lên cùng một vật",
+          "Cùng chiều"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Điều kiện cân bằng của chất điểm là:",
+        "options": [
+          "Hợp lực tác dụng lên nó bằng 0",
+          "Có một lực tác dụng",
+          "Các lực cùng chiều",
+          "Tổng độ lớn các lực bằng 0 nhưng hợp lực khác 0"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Chu kì quay là 0,25 s. Tần số là:",
+        "options": [
+          "0,25 Hz",
+          "2 Hz",
+          "4 Hz",
+          "8 Hz"
+        ],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "id": "phy-3",
+    "subject": "Vật Lý",
+    "mana": 3,
+    "questions": [
+      {
+        "q": "Suất đàn hồi (suất Young) E đặc trưng cho:",
+        "options": [
+          "Hình dạng của vật",
+          "Tính đàn hồi của chất làm vật",
+          "Khối lượng của vật",
+          "Nhiệt độ của vật"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Phát biểu đúng về lực hướng tâm:",
+        "options": [
+          "Là một loại lực mới",
+          "Là lực hoặc hợp lực của các lực đóng vai trò gây gia tốc hướng tâm",
+          "Luôn là lực ma sát",
+          "Luôn hướng ra ngoài"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Công có ích là 80 J, công toàn phần là 100 J. Hiệu suất là:",
+        "options": [
+          "20%",
+          "125%",
+          "80%",
+          "8%"
+        ],
+        "answer": 2
+      }
+    ]
+  },
+   {
+    "id": "phy-4",
+    "subject": "Vật Lý",
+    "mana": 4,
+    "questions": [
+      {
+        "q": "Vật 1 va chạm đàn hồi trực diện với vật 2 đang đứng yên, hai vật cùng khối lượng. Sau va chạm:",
+        "options": [
+          " Vật 1 đứng yên, vật 2 chuyển động với vận tốc của vật 1 trước va chạm",
+          " Hai vật dính vào nhau",
+          " Hai vật đứng yên",
+          "Vật 1 bật ngược lại với cùng tốc độ"
+        ],
+        "answer": 0
+      },
+      {
+        "q": " Thực hiện công 3000 J trong 10 s. Công suất là:",
+        "options": [
+          "30000W",
+          "3000W",
+          " 3W",
+          " 300W"
+        ],
         "answer": 3
+      },
+      {
+        "q": "Xe đi qua cầu vồng lên. So với trọng lượng của xe, áp lực xe tác dụng lên cầu tại đỉnh cầu:",
+        "options": [
+          "Lớn hơn",
+          "Nhỏ hơn",
+          " Bằng nhau",
+          "Bằng 0 luôn"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+  "id": "math-5",
+  "subject": "Toán học",
+  "mana": 5,
+  "questions": [
+    {
+      "type": "short_answer",
+      "q": "Đường tròn x² + y² − 2x − 4y − 4 = 0 có bán kính bằng bao nhiêu?",
+      "acceptedAnswers": ["3"]
+    },
+    {
+      "type": "short_answer",
+      "q": "Cho |a| = 2, |b| = 5, hai vectơ ngược hướng. Tính a·b.",
+      "acceptedAnswers": ["-10"]
+    },
+    {
+      "type": "short_answer",
+      "q": "Tính giá trị vế trái của 3x − 2y + 6 > 0 tại O(0; 0).",
+      "acceptedAnswers": ["6"]
+    }
+  ]
+  },
+  {
+    "id": "phy-5",
+    "subject": "Vật Lý",
+    "mana": 5,
+    "questions": [
+      {
+        "type": "short_answer",
+        "q": "Sai số dụng cụ thường được lấy bằng bao nhiêu?",
+        "acceptedAnswers": [
+          "một nửa độ chia nhỏ nhất",
+          "nửa độ chia nhỏ nhất",
+          "1/2 độ chia nhỏ nhất",
+          "0,5 độ chia nhỏ nhất",
+          "0.5 độ chia nhỏ nhất"
+        ]
+      },
+      {
+        "type": "short_answer",
+        "q": "Tính vận tốc chạm đất của vật rơi tự do từ độ cao 20 m (lấy g = 10 m/s²).",
+        "acceptedAnswers": [
+          "20",
+          "20 m/s",
+          "20m/s"
+        ]
+      },
+      {
+        "type": "short_answer",
+        "q": "Súng giật lùi khi bắn là ví dụ của dạng chuyển động nào?",
+        "acceptedAnswers": [
+          "chuyển động bằng phản lực",
+          "chuyển động phản lực"
+        ]
       }
     ]
   }
