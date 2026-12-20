@@ -122,6 +122,7 @@ export default function App() {
   const [shortText, setShortText] = useState('');
   const [selectedMulligan, setSelectedMulligan] = useState([]);
   const [activeCard, setActiveCard] = useState(null);
+  const [showGuide, setShowGuide] = useState(false);
 
   useEffect(() => {
     socket.on('game_state', (newState) => {
@@ -143,6 +144,35 @@ export default function App() {
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
+  const guideModal = showGuide && (
+  <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div className="bg-slate-900 border-2 border-amber-500/60 text-white max-w-md w-full rounded-2xl p-6 space-y-4 shadow-2xl">
+      <div className="flex justify-between items-center border-b border-slate-700 pb-3">
+        <h2 className="text-xl font-bold text-amber-400">📜 Hướng dẫn chơi</h2>
+        <button
+          onClick={() => setShowGuide(false)}
+          className="text-slate-400 hover:text-red-400 font-bold text-xl cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <ul className="space-y-2 text-sm text-slate-200 list-disc pl-5">
+        <li><b>Mục tiêu:</b> Trả lời đúng các câu hỏi để trừ HP đối thủ về 0 trước.</li>
+        <li><b>Pha 1 - Đổi bài (Mulligan):</b> Chọn các lá bài muốn đổi lại 1 lần duy nhất đầu trận.</li>
+        <li><b>Pha 2 - Ra bài (30s):</b> Chọn 1 lá bài đủ Mana và chọn 1 trong 3 câu hỏi để tung ra (hoặc bấm <b>Skip</b> để tích Mana).</li>
+        <li><b>Pha 3 - Trả lời:</b> Giải câu hỏi do đối thủ tung ra trong thời gian quy định.</li>
+      </ul>
+
+      <button
+        onClick={() => setShowGuide(false)}
+        className="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl transition cursor-pointer"
+      >
+        Đã hiểu, quay lại
+      </button>
+    </div>
+  </div>
+);
 
   // ================= 1. MÀN HÌNH SẢNH CHỜ (LOBBY) =================
   if (!state) {
@@ -152,7 +182,7 @@ export default function App() {
           <div className="text-center space-y-2">
             <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center">
               <Swords className="w-8 h-8 text-amber-400" />
-            </div>
+            </div>          
             <h1 className="text-2xl font-extrabold tracking-wide text-amber-400">
               ĐẤU BÀI TRI THỨC
             </h1>
@@ -186,6 +216,12 @@ export default function App() {
           >
             Tạo phòng đấu mới
           </button>
+          <button
+                      onClick={() => setShowGuide(true)}
+                      className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-2 rounded transition"
+                    >
+                      ❓ Hướng dẫn chơi
+           </button>
 
           <div className="relative flex py-1 items-center">
             <div className="flex-grow border-t border-slate-800" />
@@ -213,9 +249,12 @@ export default function App() {
             </button>
           </div>
         </div>
-      </div>
-    );
-  }
+            {/* ... nút Tạo phòng / Vào phòng ở trên ... */}
+          {guideModal}
+        </div>
+      );
+    }
+
 const { roomCode, phase, round, me, opponent, lastLog, winner, timeLeft } = state;
 const activeQuestion = state.activeQuestion || state.myAssignedQuestion;
 const currentQuestion = me?.myAssignedQuestion || state.myAssignedQuestion || state.activeQuestion || state.currentQuestion;
@@ -237,6 +276,7 @@ const endTime = state.endTime || Date.now() + (timeLeft || 60) * 1000;
     ROUND_RESULT: 'Tổng kết lượt',
     GAME_OVER: 'Kết thúc trận đấu',
   }[phase];
+  
 
   // ================= 2. MÀN HÌNH BÀN ĐẤU CHÍNH =================
   return (
@@ -272,23 +312,23 @@ const endTime = state.endTime || Date.now() + (timeLeft || 60) * 1000;
         )}
 
         {/* Màn hình chờ đủ 2 người */}
-        {phase === 'WAITING' && (
-          <div className="text-center space-y-4">
-            <p className="text-slate-300">
-              {opponent
-                ? 'Đã đủ 2 người chơi! Sẵn sàng bắt đầu trận đấu.'
-                : `Gửi mã ${roomCode} cho bạn bè để vào phòng đấu.`}
-            </p>
-            {opponent && (
-              <button
-                onClick={() => socket.emit('start_game', roomCode)}
-                className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-8 py-3 rounded-xl text-lg shadow-lg transition cursor-pointer"
-              >
-                BẮT ĐẦU TRẬN ĐẤU
-              </button>
-            )}
-          </div>
-        )}
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => setShowGuide(true)}
+                      className="bg-amber-500 hover:bg-amber-600 text-slate-950 px-4 py-2 rounded font-bold transition"
+                    >
+                      ❓ Hướng dẫn
+                    </button>
+
+                    {phase === 'WAITING' && opponent && (
+                      <button
+                        className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded font-bold transition"
+                        onClick={() => socket.emit('start_game', roomCode)}
+                      >
+                        Bắt đầu trận đấu
+                      </button>
+                    )}
+                  </div>
 
         {/* Pha Đổi bài đầu trận (Mulligan) */}
         {phase === 'MULLIGAN' && (
