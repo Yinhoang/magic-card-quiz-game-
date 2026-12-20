@@ -312,23 +312,49 @@ const endTime = state.endTime || Date.now() + (timeLeft || 60) * 1000;
         )}
 
         {/* Màn hình chờ đủ 2 người */}
-                  <div className="flex gap-2">
+              {phase === 'WAITING' && (
+                <div className="text-center space-y-4">
+                  <p className="text-slate-300 text-sm">
+                    {opponent ? (
+                      <>Đối thủ <b className="text-emerald-400">{opponent.name}</b> đã vào phòng! Sẵn sàng chiến đấu.</>
+                    ) : (
+                      <>Chia sẻ mã phòng bên dưới cho bạn bè để bắt đầu:</>
+                    )}
+                  </p>
+
+                  <div className="inline-flex items-center gap-3 bg-slate-950 border border-amber-500/50 px-5 py-2.5 rounded-xl">
+                    <span className="text-2xl font-black tracking-widest text-amber-400">{roomCode}</span>
+                    <button
+                      onClick={() => {
+                        navigator.clipboard.writeText(roomCode);
+                        setCopied(true);
+                        setTimeout(() => setCopied(false), 1500);
+                      }}
+                      className="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg transition cursor-pointer"
+                    >
+                      {copied ? 'Đã chép!' : 'Sao chép'}
+                    </button>
+                  </div>
+
+                  <div className="flex justify-center gap-3 pt-2">
                     <button
                       onClick={() => setShowGuide(true)}
-                      className="bg-amber-500 hover:bg-amber-600 text-slate-950 px-4 py-2 rounded font-bold transition"
+                      className="bg-amber-500 hover:bg-amber-400 text-slate-950 px-5 py-2.5 rounded-xl font-bold transition cursor-pointer"
                     >
                       ❓ Hướng dẫn
                     </button>
 
-                    {phase === 'WAITING' && opponent && (
+                    {opponent && (
                       <button
-                        className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded font-bold transition"
+                        className="bg-purple-600 hover:bg-purple-500 text-white px-5 py-2.5 rounded-xl font-bold transition cursor-pointer"
                         onClick={() => socket.emit('start_game', roomCode)}
                       >
                         Bắt đầu trận đấu
                       </button>
                     )}
                   </div>
+                </div>
+              )}
 
         {/* Pha Đổi bài đầu trận (Mulligan) */}
         {phase === 'MULLIGAN' && (
@@ -595,6 +621,8 @@ const endTime = state.endTime || Date.now() + (timeLeft || 60) * 1000;
           </div>
         </div>
       )}
-    </div>
-  );
+      {/* ... toàn bộ giao diện bàn đấu ở trên ... */}
+    {guideModal}
+  </div>
+);
 }
