@@ -146,8 +146,9 @@ export default function App() {
   };
   const guideModal = showGuide && (
   <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-    <div className="bg-slate-900 border-2 border-amber-500/60 text-white max-w-md w-full rounded-2xl p-6 space-y-4 shadow-2xl">
-      <div className="flex justify-between items-center border-b border-slate-700 pb-3">
+    <div className="bg-slate-900 border-2 border-amber-500/60 text-white max-w-2xl w-full max-h-[90vh] rounded-2xl shadow-2xl flex flex-col">
+      {/* Header cố định */}
+      <div className="flex justify-between items-center border-b border-slate-700 px-6 py-4">
         <h2 className="text-xl font-bold text-amber-400">📜 Hướng dẫn chơi</h2>
         <button
           onClick={() => setShowGuide(false)}
@@ -157,19 +158,126 @@ export default function App() {
         </button>
       </div>
 
-      <ul className="space-y-2 text-sm text-slate-200 list-disc pl-5">
-        <li><b>Mục tiêu:</b> Trả lời đúng các câu hỏi để trừ HP đối thủ về 0 trước.</li>
-        <li><b>Pha 1 - Đổi bài (Mulligan):</b> Chọn các lá bài muốn đổi lại 1 lần duy nhất đầu trận.</li>
-        <li><b>Pha 2 - Ra bài (30s):</b> Chọn 1 lá bài đủ Mana và chọn 1 trong 3 câu hỏi để tung ra (hoặc bấm <b>Skip</b> để tích Mana).</li>
-        <li><b>Pha 3 - Trả lời:</b> Giải câu hỏi do đối thủ tung ra trong thời gian quy định.</li>
-      </ul>
+      {/* Nội dung cuộn được */}
+      <div className="overflow-y-auto px-6 py-4 space-y-5 text-sm text-slate-200">
+        {/* 1. Mục tiêu */}
+        <section>
+          <h3 className="text-amber-300 font-bold mb-1">🎯 Mục tiêu</h3>
+          <p>
+            Mỗi người chơi có <b>20 HP</b>. Hãy trả lời đúng và nhanh hơn đối thủ để
+            gây sát thương. Ai hết HP trước hoặc <b>hết bài để rút</b> sẽ thua.
+          </p>
+        </section>
 
-      <button
-        onClick={() => setShowGuide(false)}
-        className="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl transition cursor-pointer"
-      >
-        Đã hiểu, quay lại
-      </button>
+        {/* 2. Lá bài */}
+        <section>
+          <h3 className="text-amber-300 font-bold mb-1">🃏 Lá bài</h3>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Bộ bài gồm <b>25 lá</b>: 5 lĩnh vực, mỗi lĩnh vực có 5 lá tương ứng <b>1 đến 5 Mana</b>.</li>
+            <li>Lá càng nhiều Mana thì câu hỏi càng khó và gây sát thương càng lớn.</li>
+            <li>Mỗi lá có <b>3 câu hỏi</b> để bạn chọn 1 khi tung ra.</li>
+          </ul>
+        </section>
+
+        {/* 3. Mana */}
+        <section>
+          <h3 className="text-amber-300 font-bold mb-1">⚡ Mana</h3>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Mỗi vòng bạn nhận thêm Mana theo số vòng (vòng 1: 1 Mana, vòng 2: 2 Mana, ...).</li>
+            <li>Mana chưa dùng được <b>để dành</b> sang vòng sau, tối đa <b>5 Mana</b>.</li>
+            <li>Bạn chỉ ra được lá có số Mana không vượt quá Mana hiện có.</li>
+          </ul>
+        </section>
+
+        {/* 4. Chuẩn bị */}
+        <section>
+          <h3 className="text-amber-300 font-bold mb-1">🔄 Chuẩn bị (Mulligan)</h3>
+          <p>
+            Đầu trận mỗi người bốc <b>4 lá</b>. Bạn được chọn các lá muốn đổi và
+            chỉ được đổi <b>1 lần duy nhất</b>.
+          </p>
+        </section>
+
+        {/* 5. Một vòng chơi */}
+        <section>
+          <h3 className="text-amber-300 font-bold mb-1">⏱️ Diễn biến mỗi vòng</h3>
+          <ol className="list-decimal pl-5 space-y-2">
+            <li>
+              <b>Ra bài (30 giây):</b> chọn 1 lá bài đủ Mana, chọn 1 trong 3 câu hỏi rồi
+              bấm xác nhận. Nếu không muốn ra bài, bấm <b>Skip</b> để tiết kiệm Mana.
+            </li>
+            <li>
+              <b>Trả lời (60 giây):</b> bạn giải câu hỏi do <b>đối thủ</b> tung ra.
+              Bấm nộp khi đã chọn đáp án, hoặc <b>Skip</b> nếu không biết. Nộp càng nhanh
+              càng có lợi.
+            </li>
+            <li>
+              <b>Tính sát thương:</b> hệ thống dựa vào đúng/sai và thời gian nộp để
+              trừ HP, rồi chuyển sang vòng mới.
+            </li>
+            <li>
+              <b>Bốc bài:</b> cuối vòng mỗi người bốc thêm 1 lá. Tay tối đa <b>7 lá</b>,
+              bốc vượt quá thì lá bốc thêm bị hủy.
+            </li>
+          </ol>
+        </section>
+
+        {/* 6. Bảng sát thương */}
+        <section>
+          <h3 className="text-amber-300 font-bold mb-2">💥 Cách tính sát thương</h3>
+          <p className="mb-2 text-slate-400">
+            Gọi <b>N</b> là số Mana của lá bài được tung ra.
+          </p>
+          <div className="rounded-xl border border-slate-700 overflow-hidden">
+            <table className="w-full text-left">
+              <thead className="bg-slate-800 text-amber-300">
+                <tr>
+                  <th className="px-3 py-2">Tình huống</th>
+                  <th className="px-3 py-2">Sát thương</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-700">
+                <tr>
+                  <td className="px-3 py-2">1 người đúng, 1 người sai</td>
+                  <td className="px-3 py-2">Người sai nhận <b>N</b></td>
+                </tr>
+                <tr>
+                  <td className="px-3 py-2">Cả 2 cùng sai hoặc Skip</td>
+                  <td className="px-3 py-2">Mỗi người nhận <b>N/2</b> (làm tròn lên)</td>
+                </tr>
+                <tr>
+                  <td className="px-3 py-2">Cả 2 cùng đúng</td>
+                  <td className="px-3 py-2">Người nộp <b>chậm hơn</b> nhận <b>N/2</b> (làm tròn xuống)</td>
+                </tr>
+                <tr>
+                  <td className="px-3 py-2">Cả 2 đều không ra bài</td>
+                  <td className="px-3 py-2">Mỗi người nhận <b>1</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* 7. Mẹo */}
+        <section>
+          <h3 className="text-amber-300 font-bold mb-1">💡 Mẹo nhỏ</h3>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Chọn lĩnh vực mình mạnh và đoán lĩnh vực đối thủ yếu để ra bài.</li>
+            <li>Dồn Mana vài vòng để tung lá lớn khi đối thủ chủ quan.</li>
+            <li>Không chắc đáp án thì Skip còn hơn trả lời sai, vì sai khi đối thủ đúng sẽ chịu trọn sát thương.</li>
+          </ul>
+        </section>
+      </div>
+
+      {/* Footer cố định */}
+      <div className="border-t border-slate-700 px-6 py-4">
+        <button
+          onClick={() => setShowGuide(false)}
+          className="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl transition cursor-pointer"
+        >
+          Đã hiểu, quay lại
+        </button>
+      </div>
     </div>
   </div>
 );
